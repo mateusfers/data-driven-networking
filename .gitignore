@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+dados/
+dados_sinteticos/
+*.tar.gz
+relatorios/figuras/
