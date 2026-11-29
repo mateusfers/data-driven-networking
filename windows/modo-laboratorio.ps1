@@ -15,8 +15,22 @@ foreach ($f in "VirtualMachinePlatform", "HypervisorPlatform", "Microsoft-Window
     }
 }
 
-bcdedit /set hypervisorlaunchtype off | Out-Null
-Write-Host "  hypervisorlaunchtype = off"
+bcdedit /set "{current}" hypervisorlaunchtype off | Out-Null
+bcdedit /set "{current}" vsmlaunchtype off | Out-Null
+Write-Host "  hypervisorlaunchtype = off, vsmlaunchtype = off"
+$dg = "HKLM:\SYSTEM\CurrentControlSet\Control\DeviceGuard"
+Set-ItemProperty -Path $dg -Name "EnableVirtualizationBasedSecurity" -Value 0 -Type DWord
+
+# No Windows 11 24H2/25H2 (build 26xxx) o Windows Hello mantém a VBS ligada mesmo
+# com tudo acima desligado. ATENÇÃO: com isto em 0, o login por PIN/biometria de
+# contas Microsoft para de funcionar. Tenha uma conta local de administrador com
+# senha conhecida ANTES (ex.: "suporte") e use-a no modo laboratório.
+$r0 = Read-Host "Desligar a dependência do Windows Hello (necessário no build 26xxx)? (s/n)"
+if ($r0 -eq "s") {
+    New-Item -Path "$dg\Scenarios\WindowsHello" -Force | Out-Null
+    Set-ItemProperty -Path "$dg\Scenarios\WindowsHello" -Name "Enabled" -Value 0 -Type DWord
+    Write-Host "  WindowsHello (DeviceGuard) = 0  -> entre com a conta local no modo laboratório"
+}
 
 Write-Host ""
 Write-Host "Integridade da memória (HVCI) também usa o hipervisor e precisa ficar DESLIGADA." -ForegroundColor Yellow

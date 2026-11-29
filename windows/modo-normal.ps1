@@ -6,7 +6,11 @@ foreach ($f in "VirtualMachinePlatform", "HypervisorPlatform") {
     dism /online /enable-feature /featurename:$f /all /norestart | Out-Null
     Write-Host "  $f ativado"
 }
-bcdedit /set hypervisorlaunchtype auto | Out-Null
+bcdedit /set "{current}" hypervisorlaunchtype auto | Out-Null
+bcdedit /deletevalue "{current}" vsmlaunchtype | Out-Null
+$dg = "HKLM:\SYSTEM\CurrentControlSet\Control\DeviceGuard"
+New-Item -Path "$dg\Scenarios\WindowsHello" -Force | Out-Null
+Set-ItemProperty -Path "$dg\Scenarios\WindowsHello" -Name "Enabled" -Value 1 -Type DWord
 $chave = "HKLM:\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity"
 New-Item -Path $chave -Force | Out-Null
 Set-ItemProperty -Path $chave -Name "Enabled" -Value 1 -Type DWord

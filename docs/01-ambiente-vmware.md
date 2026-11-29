@@ -37,6 +37,19 @@ Para desfazer: `modo-normal.ps1` + reiniciar.
 
 > Efeito colateral: WSL2 e Docker Desktop deixam de funcionar enquanto o modo laboratório estiver ativo.
 
+**Windows 11 24H2/25H2 (build 26xxx):** mesmo com tudo acima, a VBS continua "Em Execução"
+porque o **Windows Hello** passou a depender dela (`HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\WindowsHello`,
+`Enabled=1`). Com o valor em 0 a VBS desliga, mas o login por PIN de contas Microsoft para de
+funcionar. Solução adotada neste laboratório:
+
+* uma conta **local** de administrador com senha conhecida (`suporte`) dedicada ao laboratório;
+* a GNS3 VM em `C:\VMs\GNS3 VM (3)` (fora do OneDrive, acessível por qualquer conta);
+* dois atalhos que trocam o modo e reiniciam (botão direito → Executar como administrador):
+  `modo-laboratorio.bat` (`WindowsHello Enabled=0`, para o GNS3) e `modo-normal.bat` (`=1`, para o perfil com PIN).
+
+Para saber o modo atual: *Informações do sistema → Segurança baseada em virtualização*:
+**Não habilitado** = modo laboratório; **Em Execução** = modo normal.
+
 ## 1.2 GNS3 VM no VMware
 
 Importe o `GNS3 VM.ova` **da mesma versão do GNS3 instalado** (ex.: GNS3 2.2.61 ↔ GNS3 VM 2.2.61).
