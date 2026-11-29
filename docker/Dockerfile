@@ -15,16 +15,15 @@ RUN apk add --no-cache \
 
 ENV TZ=America/Fortaleza
 
-# SSH de laboratório: a mesma chave é autorizada em todos os nós, então o
-# coletor/orquestrador acessa cli/srv sem senha. Uso restrito ao laboratório.
-RUN ssh-keygen -A \
-    && mkdir -p /root/.ssh && chmod 700 /root/.ssh \
-    && ssh-keygen -q -t ed25519 -N "" -C pibic-lab -f /root/.ssh/id_ed25519 \
-    && cp /root/.ssh/id_ed25519.pub /root/.ssh/authorized_keys \
-    && chmod 600 /root/.ssh/authorized_keys \
+# SSH: nenhuma chave vai na imagem (ela é pública). As chaves de host são geradas
+# quando o container liga; o nó col gera o par de chaves do laboratório no seu
+# diretório persistente e os demais nós buscam só a chave PÚBLICA dele pela rede
+# de gerência (ver pibic-start.sh).
+RUN mkdir -p /root/.ssh && chmod 700 /root/.ssh \
     && printf 'Host *\n  StrictHostKeyChecking no\n  UserKnownHostsFile /dev/null\n  LogLevel ERROR\n' > /root/.ssh/config \
     && sed -i 's/^#\?PermitRootLogin.*/PermitRootLogin prohibit-password/' /etc/ssh/sshd_config \
-    && echo 'root:pibic' | chpasswd
+    && sed -i 's/^#\?PasswordAuthentication.*/PasswordAuthentication no/' /etc/ssh/sshd_config \
+    && sed -i 's/^root:[^:]*:/root:*:/' /etc/shadow
 
 COPY pibic /opt/pibic/app/pibic
 COPY docker/pibic-start.sh /usr/local/bin/pibic-start
