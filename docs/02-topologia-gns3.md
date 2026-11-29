@@ -7,7 +7,7 @@ No *Shell* da GNS3 VM (ou `ssh gns3@<ip-da-gns3-vm>` pelo PowerShell do Windows)
 ```bash
 git clone https://github.com/mateusfers/data-driven-networking.git ~/ddn
 cd ~/ddn
-docker build -t pibic-node:latest -f docker/Dockerfile .
+docker build -t ghcr.io/mateusfers/pibic-node:latest -f docker/Dockerfile .
 docker images | grep pibic-node
 ```
 

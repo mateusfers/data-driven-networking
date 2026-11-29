@@ -2,7 +2,7 @@
 # Base Alpine Linux, como nos meses anteriores, já com iperf3, Python e ferramentas.
 #
 # Construir dentro da GNS3 VM (a partir da raiz do repositório):
-#   docker build -t pibic-node:latest -f docker/Dockerfile .
+#   docker build -t ghcr.io/mateusfers/pibic-node:latest -f docker/Dockerfile .
 FROM alpine:3.22
 
 RUN apk add --no-cache \
