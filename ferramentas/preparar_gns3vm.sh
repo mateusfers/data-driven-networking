@@ -5,7 +5,7 @@
 #   3) confere KVM e netem
 # Uso (pelo PowerShell do Windows:  ssh gns3@<ip-da-gns3-vm>, senha gns3):
 #   git clone https://github.com/mateusfers/data-driven-networking ~/ddn; bash ~/ddn/ferramentas/preparar_gns3vm.sh
-set -euo pipefail
+set -eo pipefail
 REPO="$HOME/ddn"
 IMAGEM="ghcr.io/mateusfers/pibic-node:latest"
 DIR_QEMU=/opt/gns3/images/QEMU
@@ -14,7 +14,7 @@ if [ -d "$REPO/.git" ]; then git -C "$REPO" pull -q; else git clone -q https://g
 cd "$REPO"
 
 echo "== [1/3] construindo a imagem dos nós ($IMAGEM) — alguns minutos"
-docker build -t "$IMAGEM" -f docker/Dockerfile . | tail -3
+docker build --network host -t "$IMAGEM" -f docker/Dockerfile . | tail -5
 
 echo "== [2/3] MikroTik CHR"
 VER=$(curl -fsSL https://upgrade.mikrotik.com/routeros/NEWESTa7.stable | awk '{print $1}')

@@ -48,7 +48,7 @@ flowchart LR
 2. **GNS3 VM**: construir a imagem dos nós
    ```bash
    git clone https://github.com/mateusfers/data-driven-networking.git ~/ddn
-   cd ~/ddn && docker build -t ghcr.io/mateusfers/pibic-node:latest -f docker/Dockerfile .
+   cd ~/ddn && docker build --network host -t ghcr.io/mateusfers/pibic-node:latest -f docker/Dockerfile .
    ```
 3. **GNS3**: montar a topologia e colar `topologia/r1.rsc` no R1; ativar a licença trial.
    Passo a passo: [`docs/02-topologia-gns3.md`](docs/02-topologia-gns3.md)
