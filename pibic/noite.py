@@ -19,7 +19,7 @@ import sys
 import tarfile
 import time
 
-from . import config
+from . import config, remoto
 
 ETAPAS = [
     ("verificar", ["-m", "pibic.verificar"], True),
@@ -60,6 +60,28 @@ def rodar_etapa(nome, args, pasta, geral):
             "log": os.path.basename(caminho_log), "pacotes": novos}
 
 
+def sincronizar_codigo(geral):
+    """Copia o pacote pibic deste nó (col) para os demais, para que todos rodem
+    a mesma versão do código, mesmo que o col tenha sido atualizado do GitHub."""
+    import io
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w:gz") as tar:
+        tar.add(os.path.join(config.APP_DIR, "pibic"), arcname="pibic",
+                filter=lambda t: None if "__pycache__" in t.name else t)
+    local = "/tmp/pibic_app.tar.gz"
+    with open(local, "wb") as f:
+        f.write(buf.getvalue())
+    for no in config.NOS:
+        if no in ("r1", "col"):
+            continue
+        try:
+            remoto.enviar_arquivo(no, local, "/tmp/pibic_app.tar.gz")
+            remoto.executar(no, f"tar xzf /tmp/pibic_app.tar.gz -C {config.APP_DIR}", timeout=30)
+            log(f"código sincronizado em {no}", geral)
+        except Exception as e:  # o verificar vai acusar o nó inacessível
+            log(f"não foi possível sincronizar {no}: {e}", geral)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--pular-teste", action="store_true")
@@ -73,6 +95,7 @@ def main():
     resultados = []
     with open(os.path.join(pasta, "geral.log"), "w") as geral:
         log(f"bateria {noite_id} iniciada", geral)
+        sincronizar_codigo(geral)
         for nome, args, critica in ETAPAS:
             if nome == "teste" and a.pular_teste:
                 continue

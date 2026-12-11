@@ -8,8 +8,12 @@ pacote `.tar.gz` em `/opt/pibic/data/runs/` com nome `AAAAMMDD_HHMMSS_<perfil>`.
 No console do `col`:
 
 ```
+curl -fsSL https://raw.githubusercontent.com/mateusfers/data-driven-networking/main/ferramentas/atualizar_col.sh | sh
 pibic noite
 ```
+
+A primeira linha traz a versão mais recente do código do GitHub para o `col`
+(sem reconstruir a imagem); a bateria copia essa versão para os outros nós.
 
 Roda, em sequência e sem intervenção: `verificar` → `mes2` (~15 min) →
 `experimento --perfil teste` (5 min) → `--perfil nao_uniforme` (2 h) →
