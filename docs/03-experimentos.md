@@ -3,6 +3,24 @@
 Todos os comandos `pibic` rodam no console do nó **col**. Cada experimento gera uma pasta e um
 pacote `.tar.gz` em `/opt/pibic/data/runs/` com nome `AAAAMMDD_HHMMSS_<perfil>`.
 
+## 3.0 Bateria noturna (tudo de uma vez)
+
+No console do `col`:
+
+```
+pibic noite
+```
+
+Roda, em sequência e sem intervenção: `verificar` → `mes2` (~15 min) →
+`experimento --perfil teste` (5 min) → `--perfil nao_uniforme` (2 h) →
+`--perfil uniforme` (30 min). Total aproximado: 3 h 10 min. Se o `verificar`
+falhar, a bateria para. Logs e pacotes ficam em
+`/opt/pibic/data/noite/<id>/` e no arquivo único `/opt/pibic/data/noite/<id>.tar.gz`.
+
+Antes de começar: Windows em modo laboratório, suspensão desativada,
+VMware e GNS3 abertos, projeto `pibic-lab` com todos os nós ligados e o R1 com
+a licença `p-unlimited`.
+
 ## 3.1 Mês 2 — validação da topologia e padrões de tráfego
 
 ```bash
