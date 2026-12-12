@@ -294,8 +294,14 @@ const corpo = [
   bullet("diagnosticar e eliminar os saltos de relógio da GNS3 VM;"),
   bullet("executar mais baterias com sementes diferentes, ampliando o dataset e equilibrando as classes;"),
   bullet("construir features em janelas (médias, percentis e tendências de 10 a 60 s);"),
-  bullet("treinar os primeiros modelos: Random Forest para classificar os rótulos e LSTM para prever utilização e RTT;"),
+  bullet("comparar várias famílias de modelos nos mesmos dados, com o mesmo critério, para escolher a melhor (Tabela 11);"),
   bullet("avaliar telemetria de maior frequência ou por streaming."),
+  ...tabela("Modelos propostos para comparação no Mês 4", ["Tarefa", "Modelos a comparar", "Métricas"], [
+    ["Classificar as anomalias (supervisionado)", "regressão logística (linha de base), k-NN, SVM, árvore de decisão, Random Forest, Gradient Boosting (XGBoost), rede MLP", "F1-macro, recall por tipo de anomalia, matriz de confusão, tempo de inferência"],
+    ["Detectar sem rótulos (não supervisionado)", "Isolation Forest, One-Class SVM, autoencoder", "precisão e recall contra os rótulos, taxa de falsos positivos"],
+    ["Prever utilização e RTT (séries temporais)", "persistência (linha de base), SARIMA, Random Forest regressor, LSTM, GRU", "MAE, RMSE, erro por horizonte de previsão"],
+  ], [2400, 3836, 2836], { esquerda: [1, 2] }),
+  p("Todos os modelos serão avaliados com treino e teste separados no tempo (o teste vem depois do treino), para que nenhum modelo use informação do futuro. A acurácia não será o critério principal: com 88% dos segundos normais, um modelo que sempre responde \"normal\" teria 88% de acurácia. Os modelos simples servem de linha de base, e um modelo mais complexo só se justifica se os superar. Os não supervisionados retomam o ponto do Mês 1: detectar comportamentos anômalos que não estão entre os rótulos."),
 
   h1("Referências"),
   ...[
