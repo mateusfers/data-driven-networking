@@ -72,4 +72,15 @@ execução.
 
 | Bateria | Data | Etapas | Situação |
 |---|---|---|---|
-| – | – | – | aguardando a primeira execução |
+| noite_20261211_230407 | 11/12/2026 23:04 | verificar → mes2 → teste → nao_uniforme → uniforme | em execução; `verificar` 19/19 OK |
+
+### 11/12/2026 – primeira montagem real
+
+- Licença do CHR ativada (`p-unlimited`, renovação em 10/01/2027).
+- Descoberto que o nó NAT do GNS3 VM entrega 192.168.42.0/24 por DHCP; o R1
+  passou a ser o gateway/NAT da rede de gerência (ver `02-topologia-gns3.md`).
+- `pibic verificar`: 19/19 itens OK. API REST do RouterOS 7.25.2, quatro nós
+  com SSH e IPs de dados configurados automaticamente, ping cliente→servidor
+  com 0% de perda e RTT médio de 1,2–1,8 ms, 30 instâncias iperf3 por
+  servidor, netem base ativo, **vazão TCP de 50,0 Mbit/s** com o gargalo de
+  50M – contra 0,983 Mbit/s no Mês 2 original, limitado pela licença Free.
