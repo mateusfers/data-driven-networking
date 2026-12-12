@@ -1,0 +1,38 @@
+[
+  {
+    "origem": "cli1",
+    "destino": "10.0.1.1",
+    "enviados": 4,
+    "recebidos": 4,
+    "rtt_min_ms": 0.55,
+    "rtt_medio_ms": 0.731,
+    "rtt_max_ms": 0.822
+  },
+  {
+    "origem": "srv1",
+    "destino": "10.0.2.1",
+    "enviados": 4,
+    "recebidos": 4,
+    "rtt_min_ms": 0.487,
+    "rtt_medio_ms": 0.706,
+    "rtt_max_ms": 0.821
+  },
+  {
+    "origem": "cli1",
+    "destino": "10.0.2.21",
+    "enviados": 4,
+    "recebidos": 4,
+    "rtt_min_ms": 0.984,
+    "rtt_medio_ms": 1.176,
+    "rtt_max_ms": 1.414
+  },
+  {
+    "origem": "cli2",
+    "destino": "10.0.2.22",
+    "enviados": 4,
+    "recebidos": 4,
+    "rtt_min_ms": 0.754,
+    "rtt_medio_ms": 0.957,
+    "rtt_max_ms": 1.275
+  }
+]

@@ -1,0 +1,9 @@
+id,tipo,inicio_plan_ts,fim_plan_ts,inicio_real_ts,fim_real_ts,parametros,erro
+a01,latencia_alta,1797042075.967,1797042209.967,1797042075.967,1797042210.219,"{""netem"": ""delay 120ms 30ms distribution normal""}",
+a02,ddos_udp,1797042921.067,1797042994.067,1797042921.067,1797042995.483,"{""fluxos"": 4, ""fator_capacidade"": 2.0}",
+a03,gargalo_reduzido,1797043915.067,1797044040.067,1797043915.067,1797044040.075,"{""fator"": 0.3}",
+a04,perda_pacotes,1797045030.867,1797045162.867,1797045030.867,1797045163.120,"{""netem"": ""delay 10ms 2ms distribution normal loss 3%""}",
+a05,flash_crowd,1797045657.567,1797045782.567,1797045657.567,1797045782.567,"{""multiplicador_lambda"": 4.0, ""mediana_bytes"": 500000.0}",
+a06,falha_link,1797046570.067,1797046598.067,1797046570.067,1797046598.091,"{""interface"": ""ether3""}",
+a07,perda_pacotes,1797047459.367,1797047596.367,1797047459.367,1797047596.616,"{""netem"": ""delay 10ms 2ms distribution normal loss 3%""}",
+a08,latencia_alta,1797048663.167,1797048763.167,1797048663.167,1797048763.430,"{""netem"": ""delay 120ms 30ms distribution normal""}",

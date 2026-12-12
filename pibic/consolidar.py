@@ -69,10 +69,18 @@ def carregar_run(caminho):
 # ---------------------------------------------------------------- taxas
 
 
+SALTO_RELOGIO_S = 1.5   # intervalo entre amostras de 1 Hz acima disto = salto/pausa da VM
+
+
 def _taxa(df, coluna, fator=1.0):
-    """Diferença entre amostras consecutivas / intervalo; zera resets de contador."""
+    """Diferença entre amostras consecutivas / intervalo; zera resets de contador.
+
+    Nos saltos de relógio da GNS3 VM (ver docs/06) o intervalo medido é de 2 a 8 s,
+    mas os contadores do roteador mostram que passou só ~1 s de tráfego: nesse caso
+    a taxa usa o intervalo nominal de 1 s em vez do intervalo do relógio."""
     dv = df[coluna].astype(float).diff()
     dt = df["ts"].diff()
+    dt = dt.where(dt <= SALTO_RELOGIO_S, 1.0)
     taxa = dv / dt * fator
     return taxa.where(dv >= 0)
 
@@ -113,6 +121,8 @@ def taxas_fila(tel_fila):
 
 
 # ---------------------------------------------------------------- dataset 1 s
+
+INTERFACES_DADOS = ("ether2", "ether3")   # LAN de clientes e LAN de servidores
 
 
 def _por_segundo(df, t0, agg="mean"):
@@ -194,7 +204,7 @@ def montar_dataset(run):
 
     tif = taxas_interfaces(run["tel_if"])
     for nome in sorted(tif["interface"].unique()) if not tif.empty else []:
-        if nome == "ether1":   # gerência: fora do plano de dados
+        if nome not in INTERFACES_DADOS:   # gerência, porta sem cabo, loopback
             continue
         sub = _por_segundo(tif[tif.interface == nome].drop(columns=["interface"]), t0)
         sub.columns = [f"{nome}_{c}" for c in sub.columns]
@@ -217,6 +227,12 @@ def montar_dataset(run):
     ds = ds.join(rtt_por_segundo(run["rtt"], t0), how="left")
     ds = ds.join(fluxos_por_segundo(run["fluxos"], t0, dur), how="left")
     ds = ds.join(rotulos(run["eventos"], cen, t0, idx), how="left")
+    # Segundos sem nenhuma observação (nem telemetria nem sonda de RTT): o relógio
+    # da GNS3 VM saltou ou a VM inteira ficou pausada. Não são interpolados.
+    tel = "cpu_roteador_pct" if "cpu_roteador_pct" in ds else None
+    sem_tel = ds[tel].isna() if tel else True
+    sem_rtt = ds["rtt_medio_ms"].isna() if "rtt_medio_ms" in ds else True
+    ds["lacuna_relogio"] = (sem_tel & sem_rtt).astype(int)
     return ds.reset_index()
 
 

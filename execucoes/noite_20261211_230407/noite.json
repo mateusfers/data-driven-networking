@@ -1,0 +1,53 @@
+{
+  "id": "noite_20261211_230407",
+  "etapas": [
+    {
+      "etapa": "verificar",
+      "codigo": 0,
+      "inicio_ts": 1797041048.6415846,
+      "duracao_s": 15.4,
+      "log": "verificar.log",
+      "pacotes": []
+    },
+    {
+      "etapa": "mes2",
+      "codigo": 0,
+      "inicio_ts": 1797041064.0147002,
+      "duracao_s": 465.3,
+      "log": "mes2.log",
+      "pacotes": [
+        "20261211_230424_mes2.tar.gz"
+      ]
+    },
+    {
+      "etapa": "teste",
+      "codigo": 0,
+      "inicio_ts": 1797041529.3032722,
+      "duracao_s": 354.1,
+      "log": "teste.log",
+      "pacotes": [
+        "20261211_231209_teste.tar.gz"
+      ]
+    },
+    {
+      "etapa": "nao_uniforme",
+      "codigo": 0,
+      "inicio_ts": 1797041883.4288106,
+      "duracao_s": 7255.1,
+      "log": "nao_uniforme.log",
+      "pacotes": [
+        "20261211_231803_nao_uniforme.tar.gz"
+      ]
+    },
+    {
+      "etapa": "uniforme",
+      "codigo": 0,
+      "inicio_ts": 1797049138.5207937,
+      "duracao_s": 1865.6,
+      "log": "uniforme.log",
+      "pacotes": [
+        "20261212_011858_uniforme.tar.gz"
+      ]
+    }
+  ]
+}

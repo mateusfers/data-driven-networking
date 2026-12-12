@@ -1,0 +1,12 @@
+{
+  "fluxos": {
+    "ok": 131,
+    "erro": 4,
+    "timeout": 7
+  },
+  "telemetria_amostras": 315,
+  "rtt_amostras": {
+    "rtt_cli2.csv": 1571,
+    "rtt_cli1.csv": 1572
+  }
+}

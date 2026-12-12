@@ -6,3 +6,4 @@ dados/
 dados_sinteticos/
 *.tar.gz
 relatorios/figuras/
+!execucoes/*/brutos/*.tar.gz

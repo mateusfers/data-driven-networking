@@ -1,0 +1,15 @@
+[2026-12-11 23:04:07] bateria noite_20261211_230407 iniciada
+[2026-12-11 23:04:07] código sincronizado em cli1
+[2026-12-11 23:04:08] código sincronizado em cli2
+[2026-12-11 23:04:08] código sincronizado em srv1
+[2026-12-11 23:04:08] código sincronizado em srv2
+[2026-12-11 23:04:08] == verificar: início
+[2026-12-11 23:04:24] == verificar: fim (código 0, 0.3 min, pacotes: nenhum)
+[2026-12-11 23:04:24] == mes2: início
+[2026-12-11 23:12:09] == mes2: fim (código 0, 7.8 min, pacotes: 20261211_230424_mes2.tar.gz)
+[2026-12-11 23:12:09] == teste: início
+[2026-12-11 23:18:03] == teste: fim (código 0, 5.9 min, pacotes: 20261211_231209_teste.tar.gz)
+[2026-12-11 23:18:03] == nao_uniforme: início
+[2026-12-12 01:18:58] == nao_uniforme: fim (código 0, 120.9 min, pacotes: 20261211_231803_nao_uniforme.tar.gz)
+[2026-12-12 01:18:58] == uniforme: início
+[2026-12-12 01:50:04] == uniforme: fim (código 0, 31.1 min, pacotes: 20261212_011858_uniforme.tar.gz)

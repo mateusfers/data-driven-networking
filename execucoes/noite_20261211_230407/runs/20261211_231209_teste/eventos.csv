@@ -1,0 +1,3 @@
+id,tipo,inicio_plan_ts,fim_plan_ts,inicio_real_ts,fim_real_ts,parametros,erro
+a01,ddos_udp,1797041617.204,1797041647.204,1797041617.204,1797041647.205,"{""fluxos"": 4, ""fator_capacidade"": 2.0}",
+a02,gargalo_reduzido,1797041693.504,1797041736.504,1797041693.504,1797041736.514,"{""fator"": 0.3}",

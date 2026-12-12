@@ -1,0 +1,56 @@
+[23:18:03] run 20261211_231803_nao_uniforme: 6279 fluxos, 8 anomalias, 120 min, carga média ofertada 24.02 Mbit/s
+[23:18:03] preparando o laboratório (gargalo, interfaces, netem, iperf3)
+[23:18:11] coleta iniciada; tráfego começa às 23:18:21 e termina às 01:18:21. Ctrl+C interrompe.
+[23:18:21] progresso   0.0%  amostras=10 falhas_coleta=0
+[23:21:16] anomalia a01 latencia_alta INÍCIO
+[23:23:26] progresso   4.2%  amostras=302 falhas_coleta=0
+[23:23:30] anomalia a01 latencia_alta FIM
+[23:28:25] progresso   8.4%  amostras=594 falhas_coleta=0
+[23:35:21] anomalia a02 ddos_udp INÍCIO
+[23:36:35] anomalia a02 ddos_udp FIM
+[23:38:24] progresso  16.7%  amostras=1158 falhas_coleta=0
+[23:43:25] progresso  20.9%  amostras=1454 falhas_coleta=0
+[23:48:26] progresso  25.1%  amostras=1732 falhas_coleta=0
+[23:51:55] anomalia a03 gargalo_reduzido INÍCIO
+[23:53:22] progresso  29.2%  amostras=2008 falhas_coleta=0
+[23:54:00] anomalia a03 gargalo_reduzido FIM
+[23:58:23] progresso  33.4%  amostras=2291 falhas_coleta=0
+[00:03:22] progresso  37.5%  amostras=2578 falhas_coleta=0
+[00:08:25] progresso  41.7%  amostras=2879 falhas_coleta=0
+[00:10:31] anomalia a04 perda_pacotes INÍCIO
+[00:12:43] anomalia a04 perda_pacotes FIM
+[00:13:24] progresso  45.9%  amostras=3156 falhas_coleta=0
+[00:18:26] progresso  50.1%  amostras=3443 falhas_coleta=0
+[00:20:57] anomalia a05 flash_crowd INÍCIO
+[00:23:02] anomalia a05 flash_crowd FIM
+[00:23:26] progresso  54.2%  amostras=3739 falhas_coleta=0
+[00:28:23] progresso  58.4%  amostras=4016 falhas_coleta=0
+[00:33:21] progresso  62.5%  amostras=4303 falhas_coleta=0
+[00:36:10] anomalia a06 falha_link INÍCIO
+[00:36:38] anomalia a06 falha_link FIM
+[00:38:22] progresso  66.7%  amostras=4599 falhas_coleta=0
+[00:43:25] progresso  70.9%  amostras=4882 falhas_coleta=0
+[00:48:23] progresso  75.0%  amostras=5168 falhas_coleta=0
+[00:50:59] anomalia a07 perda_pacotes INÍCIO
+[00:53:16] anomalia a07 perda_pacotes FIM
+[00:53:22] progresso  79.2%  amostras=5465 falhas_coleta=0
+[00:58:25] progresso  83.4%  amostras=5747 falhas_coleta=0
+[01:03:24] progresso  87.5%  amostras=6029 falhas_coleta=0
+[01:08:24] progresso  91.7%  amostras=6325 falhas_coleta=0
+[01:11:03] anomalia a08 latencia_alta INÍCIO
+[01:12:43] anomalia a08 latencia_alta FIM
+[01:18:24] progresso 100.0%  amostras=6894 falhas_coleta=0
+[01:18:56] recolhendo arquivos dos clientes
+[01:18:58] pronto: /opt/pibic/data/runs/20261211_231803_nao_uniforme.tar.gz
+{
+  "fluxos": {
+    "ok": 6189,
+    "timeout": 45,
+    "erro": 45
+  },
+  "telemetria_amostras": 6921,
+  "rtt_amostras": {
+    "rtt_cli2.csv": 34407,
+    "rtt_cli1.csv": 34406
+  }
+}

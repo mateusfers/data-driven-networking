@@ -1,0 +1,49 @@
+{
+  "run_id": "20261211_230424_mes2",
+  "perfil": "mes2",
+  "routeros": {
+    "cpu-load": "17",
+    "free-memory": "315424768",
+    "total-memory": "536870912",
+    "uptime": "7m29s",
+    "version": "7.25.2"
+  },
+  "gargalo": "50M/50M",
+  "duracao_teste_s": 30,
+  "inventario": {
+    "r1": {
+      "papel": "roteador",
+      "mgmt": "192.168.122.10"
+    },
+    "col": {
+      "papel": "coletor",
+      "mgmt": "192.168.122.20"
+    },
+    "cli1": {
+      "papel": "cliente",
+      "mgmt": "192.168.122.31",
+      "dados": "10.0.1.11",
+      "gw": "10.0.1.1"
+    },
+    "cli2": {
+      "papel": "cliente",
+      "mgmt": "192.168.122.32",
+      "dados": "10.0.1.12",
+      "gw": "10.0.1.1"
+    },
+    "srv1": {
+      "papel": "servidor",
+      "mgmt": "192.168.122.41",
+      "dados": "10.0.2.21",
+      "gw": "10.0.2.1"
+    },
+    "srv2": {
+      "papel": "servidor",
+      "mgmt": "192.168.122.42",
+      "dados": "10.0.2.22",
+      "gw": "10.0.2.1"
+    }
+  },
+  "amostras_telemetria": 454,
+  "sintetico": false
+}

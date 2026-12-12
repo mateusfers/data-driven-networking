@@ -1,0 +1,68 @@
+{
+  "run_id": "20261212_011858_uniforme",
+  "perfil": "uniforme",
+  "semente": 42,
+  "gargalo": "50M/50M",
+  "duracao_s": 1800,
+  "t0": 1797049156.7639232,
+  "t_fim": 1797050956.7639232,
+  "sintetico": false,
+  "inicio_local": "2026-12-12 01:19:16",
+  "routeros": {
+    "cpu-load": "0",
+    "free-memory": "314609664",
+    "total-memory": "536870912",
+    "uptime": "2h22m4s",
+    "version": "7.25.2"
+  },
+  "inventario": {
+    "r1": {
+      "papel": "roteador",
+      "mgmt": "192.168.122.10"
+    },
+    "col": {
+      "papel": "coletor",
+      "mgmt": "192.168.122.20"
+    },
+    "cli1": {
+      "papel": "cliente",
+      "mgmt": "192.168.122.31",
+      "dados": "10.0.1.11",
+      "gw": "10.0.1.1"
+    },
+    "cli2": {
+      "papel": "cliente",
+      "mgmt": "192.168.122.32",
+      "dados": "10.0.1.12",
+      "gw": "10.0.1.1"
+    },
+    "srv1": {
+      "papel": "servidor",
+      "mgmt": "192.168.122.41",
+      "dados": "10.0.2.21",
+      "gw": "10.0.2.1"
+    },
+    "srv2": {
+      "papel": "servidor",
+      "mgmt": "192.168.122.42",
+      "dados": "10.0.2.22",
+      "gw": "10.0.2.1"
+    }
+  },
+  "netem_base": "delay 10ms 2ms distribution normal",
+  "sondas": [
+    [
+      "cli1",
+      "srv1"
+    ],
+    [
+      "cli2",
+      "srv2"
+    ]
+  ],
+  "versao_codigo": "0.3.0",
+  "interrompido": false,
+  "amostras_telemetria": 1758,
+  "falhas_telemetria": 0,
+  "fim_local": "2026-12-12 01:50:03"
+}

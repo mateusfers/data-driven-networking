@@ -1,0 +1,22 @@
+[23:12:09] run 20261211_231209_teste: 142 fluxos, 2 anomalias, 5 min, carga média ofertada 20.83 Mbit/s
+[23:12:09] preparando o laboratório (gargalo, interfaces, netem, iperf3)
+[23:12:17] coleta iniciada; tráfego começa às 23:12:27 e termina às 23:17:27. Ctrl+C interrompe.
+[23:12:27] progresso   0.0%  amostras=10 falhas_coleta=0
+[23:13:37] anomalia a01 ddos_udp INÍCIO
+[23:14:07] anomalia a01 ddos_udp FIM
+[23:14:53] anomalia a02 gargalo_reduzido INÍCIO
+[23:15:36] anomalia a02 gargalo_reduzido FIM
+[23:18:03] recolhendo arquivos dos clientes
+[23:18:03] pronto: /opt/pibic/data/runs/20261211_231209_teste.tar.gz
+{
+  "fluxos": {
+    "ok": 131,
+    "erro": 4,
+    "timeout": 7
+  },
+  "telemetria_amostras": 315,
+  "rtt_amostras": {
+    "rtt_cli2.csv": 1571,
+    "rtt_cli1.csv": 1572
+  }
+}

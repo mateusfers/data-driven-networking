@@ -1,0 +1,22 @@
+[01:18:58] run 20261212_011858_uniforme: 24 fluxos, 0 anomalias, 30 min, carga média ofertada 34.57 Mbit/s
+[01:18:58] preparando o laboratório (gargalo, interfaces, netem, iperf3)
+[01:19:06] coleta iniciada; tráfego começa às 01:19:16 e termina às 01:49:16. Ctrl+C interrompe.
+[01:19:16] progresso   0.0%  amostras=10 falhas_coleta=0
+[01:24:19] progresso  16.8%  amostras=311 falhas_coleta=0
+[01:29:17] progresso  33.4%  amostras=583 falhas_coleta=0
+[01:34:21] progresso  50.3%  amostras=875 falhas_coleta=0
+[01:39:17] progresso  66.7%  amostras=1167 falhas_coleta=0
+[01:44:21] progresso  83.6%  amostras=1449 falhas_coleta=0
+[01:49:20] progresso 100.0%  amostras=1732 falhas_coleta=0
+[01:50:03] recolhendo arquivos dos clientes
+[01:50:04] pronto: /opt/pibic/data/runs/20261212_011858_uniforme.tar.gz
+{
+  "fluxos": {
+    "ok": 24
+  },
+  "telemetria_amostras": 1758,
+  "rtt_amostras": {
+    "rtt_cli2.csv": 8819,
+    "rtt_cli1.csv": 8819
+  }
+}

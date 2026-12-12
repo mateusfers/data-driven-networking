@@ -95,7 +95,14 @@ if not run["eventos"].empty:
 
 Antes de analisar, confirma-se que a telemetria é confiável: proporção de segundos com
 amostra válida, intervalo real entre amostras (o alvo é 1,000 s) e latência das consultas
-à API REST."""),
+à API REST.
+
+**Saltos de relógio.** Na primeira bateria real observou-se que, a cada ~62–67 s, *todas* as
+fontes (coletor no `col`, sondas de RTT no `cli1` e no `cli2`) ficam ao mesmo tempo de 1 a 7 s
+sem registro, e que os contadores do roteador mostram só ~1 s de tráfego nesse intervalo.
+É o relógio/agendamento da GNS3 VM, não a rede: esses segundos ficam marcados em
+`lacuna_relogio` e **não são interpolados**; a taxa da amostra seguinte usa o intervalo
+nominal de 1 s (ver `docs/06-historico-do-projeto.md`)."""),
     code(r'''sis = run["tel_sis"].sort_values("ts")
 ok = sis[sis.ok == 1]
 intervalos = ok["ts"].diff().dropna()
@@ -103,6 +110,8 @@ qualidade = pd.Series({
     "amostras": len(sis),
     "amostras com falha": int((sis.ok == 0).sum()),
     "segundos do experimento sem amostra (%)": (ds["coleta_ok"] == 0).mean() * 100,
+    "saltos de relógio da GNS3 VM (intervalo > 1,5 s)": int((intervalos > 1.5).sum()),
+    "segundos sem nenhuma observação — lacuna_relogio (%)": ds["lacuna_relogio"].mean() * 100,
     "intervalo médio entre amostras (s)": intervalos.mean(),
     "desvio do intervalo (ms)": intervalos.std() * 1000,
     "latência REST p50 (ms)": ok["latencia_ms"].median(),
@@ -221,7 +230,7 @@ for ax, c in zip(eixos, ["utilizacao_gargalo", "rtt_medio_ms", "perda_sonda_pct"
     if c not in ds:
         continue
     dados = [ds.loc[ds.rotulo == r, c].dropna().values for r in ordem]
-    ax.boxplot(dados, vert=True, widths=0.55, showfliers=False, patch_artist=True,
+    ax.boxplot(dados, orientation="vertical", widths=0.55, showfliers=False, patch_artist=True,
                boxprops=dict(facecolor="#cce3fd", edgecolor=gr.SERIES[0]), medianprops=dict(color="#0e3d7e", lw=1.6),
                whiskerprops=dict(color=gr.TEXTO_2), capprops=dict(color=gr.TEXTO_2))
     ax.set_xticks(range(1, len(ordem) + 1), [o.replace("_", "\n") for o in ordem], fontsize=7)
@@ -285,7 +294,10 @@ print(f"ADF: estatística={adf[0]:.3f}  p-valor={adf[1]:.4f}  ->",
 
 Comparação com a linha de base (`pibic experimento --perfil uniforme`). Indicadores:
 **CV** (desvio/média), **razão pico/média** (p99/média) e **índice de dispersão**
-(variância/média das chegadas de fluxos por segundo; Poisson homogêneo ≈ 1, rajadas > 1)."""),
+(variância/média das chegadas de fluxos por segundo; Poisson homogêneo ≈ 1, rajadas > 1).
+
+Observação: na linha de base uniforme há só 24 fluxos, iniciados em blocos de 5 min; o índice
+de dispersão das chegadas não é comparável ali (as chegadas são concentradas de propósito)."""),
     code(r'''def indicadores(d, f):
     carga = d[["fila_para_clientes_mbps", "fila_para_servidores_mbps"]].sum(axis=1).dropna()
     chegadas = d["novos_fluxos"].dropna()
@@ -308,10 +320,10 @@ if CAMINHO_UNIFORME:
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(12, 3.4))
     for i, (nome_, d) in enumerate([("uniforme", ds_u), ("não uniforme", ds)]):
         carga = d[["fila_para_clientes_mbps", "fila_para_servidores_mbps"]].sum(axis=1).dropna()
-        a1.hist(carga, bins=60, density=True, alpha=0.55, color=gr.SERIES[i], label=nome_)
+        a1.hist(carga.clip(upper=100), bins=np.linspace(0, 100, 61), density=True, alpha=0.55, color=gr.SERIES[i], label=nome_)
         janela = carga.iloc[:min(len(carga), 1800)]
         a2.plot(np.arange(len(janela)) / 60, janela.rolling(5, min_periods=1).mean(), color=gr.SERIES[i], lw=1, label=nome_)
-    a1.set_title("Distribuição da vazão total"); a1.set_xlabel("Mbit/s"); a1.set_ylabel("densidade"); a1.legend(fontsize=8)
+    a1.set_title("Distribuição da vazão total"); a1.set_xlabel("Mbit/s (valores > 100 agrupados em 100)"); a1.set_ylabel("densidade"); a1.legend(fontsize=8)
     a2.set_title("Primeiros 30 min (média móvel 5 s)"); a2.set_xlabel("min"); a2.set_ylabel("Mbit/s"); a2.legend(fontsize=8)
     fig.tight_layout(); gr.salvar(fig, PASTA_FIGURAS, "mes3_uniforme_vs_nao_uniforme.png"); plt.show()
 else:
@@ -374,7 +386,8 @@ for i, f in enumerate(fases):
                     label="sem limite (capacidade)" if f == "capacidade" else "com gargalo de 50 Mbit/s")
     ax.bar_label(barras, fmt="%.1f", fontsize=7, padding=2, color=gr.TEXTO_2)
 ax.set_xticks(x, [o.replace("_", " ") for o in agg.index])
-ax.set_ylabel("Mbit/s (recebido)"); ax.set_title("Vazão por padrão de tráfego"); ax.legend(fontsize=8)
+ax.set_ylabel("Mbit/s (recebido)"); ax.set_title("Vazão por padrão de tráfego", pad=26)
+ax.legend(fontsize=8, ncol=2, loc="lower left", bbox_to_anchor=(0, 1.0), frameon=False)
 fig.tight_layout(); gr.salvar(fig, PASTA_FIGURAS, "mes2_vazao_por_teste.png"); plt.show()'''),
     code(r'''tif = cs.taxas_interfaces(run["tel_if"])
 t0 = run["tel_if"]["ts"].min()

@@ -1,0 +1,32 @@
+Verificação do laboratório PIBIC
+
+1) Roteador R1 (API REST)
+  [[32mOK[0m] API REST respondendo — RouterOS 7.25.2, CPU 0%
+  [[32mOK[0m] licença do CHR — nível p-unlimited
+  [[32mOK[0m] interface ether1 ativa
+  [[32mOK[0m] interface ether2 ativa
+  [[32mOK[0m] interface ether3 ativa
+  [[32mOK[0m] fila 'gargalo' — 50000000/50000000
+
+2) Nós (SSH pela rede de gerência)
+  [[32mOK[0m] cli1: SSH e IP de dados — hostname=cli1 eth1=10.0.1.11/24 (esperado 10.0.1.11/24)
+  [[32mOK[0m] cli2: SSH e IP de dados — hostname=cli2 eth1=10.0.1.12/24 (esperado 10.0.1.12/24)
+  [[32mOK[0m] srv1: SSH e IP de dados — hostname=srv1 eth1=10.0.2.21/24 (esperado 10.0.2.21/24)
+  [[32mOK[0m] srv2: SSH e IP de dados — hostname=srv2 eth1=10.0.2.22/24 (esperado 10.0.2.22/24)
+
+3) Plano de dados (ping através do R1)
+  [[32mOK[0m] cli1 -> srv1 — perda 0%, RTT médio 1.788 ms
+  [[32mOK[0m] cli1 -> srv2 — perda 0%, RTT médio 1.426 ms
+  [[32mOK[0m] cli2 -> srv1 — perda 0%, RTT médio 1.393 ms
+  [[32mOK[0m] cli2 -> srv2 — perda 0%, RTT médio 1.165 ms
+
+4) Servidores iperf3 e netem
+  [[32mOK[0m] srv1: instâncias iperf3 — 30 rodando
+  [[32mOK[0m] srv1: netem — qdisc netem 8001: root refcnt 2 limit 1000 delay 10ms  2ms seed 3445678852731886749
+  [[32mOK[0m] srv2: instâncias iperf3 — 30 rodando
+  [[32mOK[0m] srv2: netem — qdisc netem 8002: root refcnt 2 limit 1000 delay 10ms  2ms seed 13893598953983221025
+
+5) Vazão rápida (iperf3 TCP 5 s, cli1 -> srv1, com gargalo)
+  [[32mOK[0m] vazão — 50.0 Mbit/s (gargalo configurado: 50M/50M)
+
+19/19 itens OK

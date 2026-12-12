@@ -1,0 +1,10 @@
+{
+  "fluxos": {
+    "ok": 24
+  },
+  "telemetria_amostras": 1758,
+  "rtt_amostras": {
+    "rtt_cli2.csv": 8819,
+    "rtt_cli1.csv": 8819
+  }
+}

@@ -72,7 +72,7 @@ execução.
 
 | Bateria | Data | Etapas | Situação |
 |---|---|---|---|
-| noite_20261211_230407 | 11/12/2026 23:04 | verificar → mes2 → teste → nao_uniforme → uniforme | em execução; `verificar` 19/19 OK |
+| noite_20261211_230407 | 11/12/2026 23:04 – 12/12 01:50 | verificar → mes2 → teste → nao_uniforme → uniforme | concluída, todas as etapas com código 0 ([catálogo](../execucoes/noite_20261211_230407/CATALOGO.md)) |
 
 ### 11/12/2026 – primeira montagem real
 
@@ -84,3 +84,23 @@ execução.
   com 0% de perda e RTT médio de 1,2–1,8 ms, 30 instâncias iperf3 por
   servidor, netem base ativo, **vazão TCP de 50,0 Mbit/s** com o gargalo de
   50M – contra 0,983 Mbit/s no Mês 2 original, limitado pela licença Free.
+
+
+### 12/12/2026 – resultados da primeira bateria
+
+- **Mês 2 refeito:** sem limite, TCP de 1 fluxo a 637 Mbit/s (4 paralelos: 702 Mbit/s); com
+  o gargalo de 50 Mbit/s, TCP a 51,1 Mbit/s, UDP de 80 Mbit/s entregue a 49,2 Mbit/s com
+  38% de perda, e dois TCP concorrentes dividindo o enlace (25,6 + 23,6 Mbit/s).
+- **Mês 3 (não uniforme, 2 h):** 6279 fluxos (6189 ok; 73 dos 90 com erro/timeout ocorreram
+  durante `ddos_udp`, `falha_link` ou `latencia_alta`), 6921 amostras de telemetria sem
+  nenhuma falha de requisição, ~34,4 mil medições de RTT por sonda.
+- **Salto de relógio da GNS3 VM.** A cada ~62–67 s, coletor e as duas sondas ficam *ao mesmo
+  tempo* de 1 a 7 s sem registro (94 ocorrências em 2 h; durações em "dente de serra" que
+  diminuem ~0,5 s a cada ocorrência). Os contadores do roteador mostram que nesses intervalos
+  passa só ~1 s de tráfego, e entre os saltos o shaper do R1 e o iperf3 concordam (51,1 ×
+  51,06 Mbit/s). Conclusão: é o relógio/agendamento da VM (salto do relógio ou pausa da VM
+  inteira), não perda de telemetria nem efeito de rede. Tratamento adotado: a taxa da
+  amostra seguinte usa o intervalo nominal de 1 s, os segundos sem observação ficam marcados
+  em `lacuna_relogio` (3,8% do experimento principal) e não são interpolados. Diagnóstico
+  pendente para a próxima bateria: registrar `chronyc tracking`/`timedatectl` na GNS3 VM e o
+  log de NTP do R1, e testar com a sincronização de horário do VMware Tools desativada.
