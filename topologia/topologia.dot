@@ -1,0 +1,17 @@
+graph G {
+  graph [rankdir=LR, bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.9, fontname="Inter"];
+  node [fontname="Inter", fontsize=11, shape=box, style="rounded,filled", fillcolor="#eef4fd", color="#257de0", penwidth=1.3];
+  edge [fontname="Inter", fontsize=9, color="#555555"];
+  subgraph cluster_cli { label="LAN clientes 10.0.1.0/24"; fontsize=10; fontcolor="#555555"; color="#cccccc"; style="dashed,rounded";
+    cli1 [label="cli1\n10.0.1.11\niperf3 + sonda RTT"]; cli2 [label="cli2\n10.0.1.12\niperf3 + sonda RTT"]; swcli [label="SW-CLI", shape=box, fillcolor="#f2f2f2", color="#888888"]; }
+  subgraph cluster_srv { label="LAN servidores 10.0.2.0/24"; fontsize=10; fontcolor="#555555"; color="#cccccc"; style="dashed,rounded";
+    swsrv [label="SW-SRV", fillcolor="#f2f2f2", color="#888888"]; srv1 [label="srv1\n10.0.2.21\n30× iperf3 -s + netem"]; srv2 [label="srv2\n10.0.2.22\n30× iperf3 -s + netem"]; }
+  r1 [label="R1 – MikroTik CHR 7.25.2\nether2 10.0.1.1 | ether3 10.0.2.1\nfila 'gargalo' 50 Mbit/s (pfifo-100)\nAPI REST (telemetria)", fillcolor="#fdeee4", color="#f47230"];
+  col [label="col (coletor)\n192.168.122.20\ntelemetria 1 Hz + orquestração", fillcolor="#e5f7f2", color="#00b894"];
+  swm [label="SW-MGMT\ngerência 192.168.122.0/24", fillcolor="#f2f2f2", color="#888888"];
+  nat [label="NAT (GNS3 VM)\nInternet", shape=ellipse, fillcolor="#ffffff", color="#888888"];
+  cli1 -- swcli; cli2 -- swcli; swcli -- r1 [label="ether2"]; r1 -- swsrv [label="ether3"]; swsrv -- srv1; swsrv -- srv2;
+  edge [style=dashed, color="#00b894"];
+  r1 -- swm [label="ether1"]; col -- swm; nat -- swm;
+  swm -- cli1 [constraint=false]; swm -- srv1 [constraint=false];
+}
