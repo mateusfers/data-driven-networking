@@ -64,10 +64,17 @@ Endereçamento (definido em `pibic/config.py`):
 | cli1 / cli2 | 192.168.122.31 / .32 | 10.0.1.11 / 10.0.1.12 | 10.0.1.1 |
 | srv1 / srv2 | 192.168.122.41 / .42 | 10.0.2.21 / 10.0.2.22 | 10.0.2.1 |
 
-A rede 192.168.122.0/24 é a do nó NAT (gateway e DNS 192.168.122.1). É uma **rede de gerência
+A rede 192.168.122.0/24 é uma **rede de gerência
 fora de banda**: a telemetria e o controle não disputam banda com o tráfego do experimento, e os
 nós têm Internet para atualizações. O tráfego de dados entre 10.0.1.0/24 e 10.0.2.0/24 passa
 obrigatoriamente pelo R1.
+
+> **Saída para a Internet.** O nó NAT do GNS3 VM 2.2.61 entrega por DHCP endereços de outra
+> sub-rede (no laboratório, 192.168.42.0/24) na mesma rede física. O R1 recebe um desses endereços
+> na ether1, assume também 192.168.122.1 e faz NAT da rede de gerência para fora. Os containers,
+> portanto, usam o R1 (192.168.122.1) como gateway e DNS de gerência. Constatado na primeira
+> montagem: com a rota default apontando para 192.168.122.1 sem esse endereço existir, o
+> `/system license renew` falhava com "no internet connection".
 
 ## 2.4 Configurar o R1
 

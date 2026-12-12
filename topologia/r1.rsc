@@ -19,9 +19,15 @@ add address=192.168.122.10/24 interface=ether1 comment=mgmt
 add address=10.0.1.1/24 interface=ether2 comment=lan-clientes
 add address=10.0.2.1/24 interface=ether3 comment=lan-servidores
 
-# Saída para a Internet (licença trial, NTP) pela rede de gerência
-/ip route add dst-address=0.0.0.0/0 gateway=192.168.122.1 comment="default via NAT do GNS3"
-/ip dns set servers=192.168.122.1,8.8.8.8
+# Saída para a Internet (licença trial, NTP, atualização do código nos nós).
+# O nó NAT do GNS3 VM entrega por DHCP um endereço de OUTRA sub-rede na ether1
+# (no laboratório: 192.168.42.0/24) com a rota default. O R1 assume também o
+# endereço 192.168.122.1 e faz NAT da rede de gerência para essa saída: assim
+# os containers usam 192.168.122.1 como gateway e DNS, como em config.py.
+/ip address add address=192.168.122.1/24 interface=ether1 comment=gw-mgmt
+/ip firewall nat add chain=srcnat src-address=192.168.122.0/24 \
+    dst-address=!192.168.122.0/24 out-interface=ether1 action=masquerade comment=mgmt-internet
+/ip dns set servers=8.8.8.8,1.1.1.1 allow-remote-requests=yes
 
 /system clock set time-zone-name=America/Fortaleza
 /system ntp client set enabled=yes
