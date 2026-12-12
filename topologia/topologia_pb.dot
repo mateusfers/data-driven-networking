@@ -1,0 +1,16 @@
+graph G {
+  graph [rankdir=LR, bgcolor="white", pad=0.2, nodesep=0.3, ranksep=0.6, fontname="Arial"];
+  node [fontname="Arial", fontsize=15, shape=box, style="rounded", color="black", penwidth=1.2];
+  edge [fontname="Arial", fontsize=12, color="black"];
+  subgraph cluster_cli { label="Clientes (10.0.1.0/24)"; fontsize=14; style="dashed,rounded";
+    cli1 [label="cli1\n10.0.1.11"]; cli2 [label="cli2\n10.0.1.12"]; swcli [label="switch"]; }
+  subgraph cluster_srv { label="Servidores (10.0.2.0/24)"; fontsize=14; style="dashed,rounded";
+    swsrv [label="switch"]; srv1 [label="srv1\n10.0.2.21"]; srv2 [label="srv2\n10.0.2.22"]; }
+  r1 [label="R1 (MikroTik)\ngargalo de 50 Mbit/s", penwidth=2.2];
+  col [label="col (coletor)\n192.168.122.20"];
+  swm [label="switch de gerência\n192.168.122.0/24"];
+  nat [label="Internet", shape=ellipse];
+  cli1 -- swcli; cli2 -- swcli; swcli -- r1; r1 -- swsrv; swsrv -- srv1; swsrv -- srv2;
+  edge [style=dashed];
+  r1 -- swm; col -- swm; nat -- swm;
+}
